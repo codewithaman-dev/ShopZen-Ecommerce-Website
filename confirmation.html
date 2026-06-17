@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ShopZen — Order Confirmed!</title>
+  <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon/android-chrome-512x512.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+  <nav class="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">Shop<span>Zen</span></a>
+
+        <!-- Desktop links -->
+        <div class="nav-links">
+          <a href="index.html" class="nav-link-item">Home</a>
+          <a href="products.html" class="nav-link-item">Products</a>
+          <a href="categories.html" class="nav-link-item">Categories</a>
+          <a href="about.html" class="nav-link-item">About</a>
+          <a href="contact.html" class="nav-link-item">Contact</a>
+          <a href="faq.html" class="nav-link-item">FAQ</a>
+        </div>
+
+        <!-- Desktop search -->
+        <div class="search-wrap">
+          <input type="text" id="navSearchInput" placeholder="Search products…" />
+          <button id="navSearchBtn"><i class="bi bi-search"></i></button>
+        </div>
+
+        <!-- Cart -->
+        <a href="cart.html" class="nav-link-item cart-icon-wrap">
+          <i class="bi bi-cart3" style="font-size:1.25rem"></i>
+          <span class="cart-badge d-none">0</span>
+        </a>
+
+        <!-- Mobile: search icon -->
+        <button class="search-toggle-btn" id="searchToggleBtn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Mobile: hamburger -->
+        <button class="nav-toggler" id="navToggler" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search bar (slides in) -->
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <input type="text" id="mobileSearchInput" placeholder="Search products…" />
+      <button id="mobileSearchBtn"><i class="bi bi-search"></i></button>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link-item">Home</a>
+      <a href="products.html" class="nav-link-item">Products</a>
+      <a href="categories.html" class="nav-link-item">Categories</a>
+      <a href="about.html" class="nav-link-item">About</a>
+      <a href="contact.html" class="nav-link-item">Contact</a>
+      <a href="faq.html" class="nav-link-item">FAQ</a>
+      <a href="cart.html" class="nav-link-item">🛒 Cart</a>
+    </div>
+  </nav>
+
+  <section class="section-pad">
+    <div class="container" style="max-width:740px">
+
+      <!-- Success Banner -->
+      <div class="text-center mb-5">
+        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center"
+          style="width:90px;height:90px;background:#dcfce7;border-radius:50%">
+          <i class="bi bi-check-lg fs-1 text-success"></i>
+        </div>
+        <h1 class="section-heading">Order Placed Successfully!</h1>
+        <div class="accent-line mx-auto"></div>
+        <p class="section-sub" id="thankMsg">Thank you for shopping with ShopZen.</p>
+        <div class="d-inline-block bg-surface border rounded-3 px-4 py-2 mt-2">
+          <span class="text-muted me-2">Order Number:</span>
+          <strong id="orderNo" class="text-primary-c fs-5">—</strong>
+        </div>
+      </div>
+
+      <!-- Order Tracker -->
+      <div class="filter-card mb-4">
+        <h5 class="fw-700 mb-4" style="font-weight:700">Order Status</h5>
+        <div class="d-flex">
+          <div class="tracker-step done">
+            <div class="dot"><i class="bi bi-check-lg"></i></div>
+            <div class="label">Order Placed</div>
+          </div>
+          <div class="tracker-step active">
+            <div class="dot"><i class="bi bi-box-seam"></i></div>
+            <div class="label">Processing</div>
+          </div>
+          <div class="tracker-step">
+            <div class="dot"><i class="bi bi-truck"></i></div>
+            <div class="label">Shipped</div>
+          </div>
+          <div class="tracker-step">
+            <div class="dot"><i class="bi bi-house-door"></i></div>
+            <div class="label">Out for Delivery</div>
+          </div>
+          <div class="tracker-step">
+            <div class="dot"><i class="bi bi-bag-check"></i></div>
+            <div class="label">Delivered</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Items -->
+      <div class="filter-card mb-4">
+        <h5 class="fw-700 mb-3" style="font-weight:700">Items Ordered</h5>
+        <div id="confirmedItems"></div>
+        <hr />
+        <div class="d-flex justify-content-between">
+          <span class="fw-700" style="font-weight:700">Total Paid</span>
+          <span class="fw-700 text-primary-c" id="totalPaid" style="font-weight:700"></span>
+        </div>
+      </div>
+
+      <!-- Estimated Delivery -->
+      <div class="filter-card mb-5 bg-surface">
+        <div class="d-flex gap-3 align-items-center">
+          <i class="bi bi-calendar-check fs-2 text-primary-c"></i>
+          <div>
+            <p class="fw-700 mb-0" style="font-weight:700">Estimated Delivery</p>
+            <p class="text-muted mb-0" id="deliveryDate">Calculating…</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="products.html" class="btn-primary-c">Continue Shopping</a>
+        <a href="index.html" class="btn-outline-cart">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h6 style="color:#fff">Shop<span style="color:var(--accent)">Zen</span></h6>
+          <p style="font-size:.9rem">Your one-stop destination for premium products.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#"><i class="bi bi-twitter-x fs-5"></i></a>
+            <a href="#"><i class="bi bi-instagram fs-5"></i></a>
+            <a href="#"><i class="bi bi-youtube fs-5"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <h6>Quick Links</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="index.html">Home</a><a href="products.html">Products</a>
+            <a href="about.html">About</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6>Help</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="faq.html">FAQs</a>
+            <a href="cart.html">My Cart</a>
+            <a href="checkout.html">Checkout</a>
+            <a href="#">Track Order</a>
+            <a href="#">Returns</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+                <h6>Contact Info</h6>
+                <p class="mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i>Near Hindi Khabar 24, Jaipur, Rajasthan – 302031</p>
+                <p class="mb-1"><i class="bi bi-telephone me-2 text-accent"></i>+91 98715 43221</p>
+                <p class="mb-1"><i class="bi bi-envelope me-2 text-accent"></i>support@shopzen.in</p>
+                <p class="mt-3 mb-1" style="color:#fff;font-weight:600;font-size:.88rem">Newsletter</p>
+                <div class="d-flex gap-2">
+                    <input type="email" placeholder="Your email" class="form-control form-control-sm"
+                        style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff" />
+                    <button class="btn-accent px-3"
+                        style="border-radius:.4rem;white-space:nowrap;font-size:.85rem">Subscribe</button>
+                </div>
+            </div>
+      </div>
+      <div class="footer-bottom">© 2026 ShopZen. All rights reserved.</div>
+    </div>
+  </footer>
+  <button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    $(function () {
+      const order = JSON.parse(localStorage.getItem('lastOrder') || 'null');
+      if (!order) {
+        $('#orderNo').text('N/A');
+        $('#thankMsg').text('No recent order found.');
+        return;
+      }
+
+      $('#orderNo').text('#' + order.orderNo);
+      $('#thankMsg').text(`Thank you, ${order.name}! Your order has been confirmed.`);
+      $('#totalPaid').text('₹' + order.total.toLocaleString());
+
+      order.items.forEach(item => {
+        $('#confirmedItems').append(`
+      <div class="d-flex gap-3 align-items-center mb-3">
+        <img src="${item.image}" style="width:54px;height:54px;object-fit:cover;border-radius:.5rem" />
+        <div class="flex-fill">
+          <p class="mb-0 fw-600" style="font-size:.9rem;font-weight:600">${item.name}</p>
+          <small class="text-muted">Qty: ${item.qty} × ₹${item.price.toLocaleString()}</small>
+        </div>
+        <span class="fw-700 text-primary-c" style="font-weight:700">₹${(item.price * item.qty).toLocaleString()}</span>
+      </div>`);
+      });
+
+      // Estimated delivery: 5–7 business days
+      const d = new Date();
+      d.setDate(d.getDate() + 6);
+      $('#deliveryDate').text(`Expected by ${d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopZen — Cart</title>
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon/android-chrome-512x512.png">
+    <meta name="description"
+        content="Your ShopZen shopping cart. Review items, update quantities, and proceed to checkout." />
+    <meta name="keywords" content="shopping cart, checkout, buy now, cart India, ShopZen cart" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+    <nav class="site-nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="brand">Shop<span>Zen</span></a>
+
+                <!-- Desktop links -->
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link-item">Home</a>
+                    <a href="products.html" class="nav-link-item">Products</a>
+                    <a href="categories.html" class="nav-link-item">Categories</a>
+                    <a href="about.html" class="nav-link-item">About</a>
+                    <a href="contact.html" class="nav-link-item">Contact</a>
+                    <a href="faq.html" class="nav-link-item">FAQ</a>
+                </div>
+
+                <!-- Desktop search -->
+                <div class="search-wrap">
+                    <input type="text" id="navSearchInput" placeholder="Search products…" />
+                    <button id="navSearchBtn"><i class="bi bi-search"></i></button>
+                </div>
+
+                <!-- Cart -->
+                <a href="cart.html" class="nav-link-item cart-icon-wrap">
+                    <i class="bi bi-cart3" style="font-size:1.25rem"></i>
+                    <span class="cart-badge d-none">0</span>
+                </a>
+
+                <!-- Mobile: search icon -->
+                <button class="search-toggle-btn" id="searchToggleBtn" aria-label="Search">
+                    <i class="bi bi-search"></i>
+                </button>
+
+                <!-- Mobile: hamburger -->
+                <button class="nav-toggler" id="navToggler" aria-label="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile search bar (slides in) -->
+        <div class="mobile-search-bar" id="mobileSearchBar">
+            <input type="text" id="mobileSearchInput" placeholder="Search products…" />
+            <button id="mobileSearchBtn"><i class="bi bi-search"></i></button>
+        </div>
+
+        <!-- Mobile nav drawer -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html" class="nav-link-item">Home</a>
+            <a href="products.html" class="nav-link-item">Products</a>
+            <a href="categories.html" class="nav-link-item">Categories</a>
+            <a href="about.html" class="nav-link-item">About</a>
+            <a href="contact.html" class="nav-link-item">Contact</a>
+            <a href="faq.html" class="nav-link-item">FAQ</a>
+            <a href="cart.html" class="nav-link-item">🛒 Cart</a>
+        </div>
+    </nav>
+
+    <div class="bg-surface border-bottom py-4">
+        <div class="container">
+            <h1 class="section-heading mb-0">My Cart</h1>
+            <p class="section-sub mt-1">Review your selected items</p>
+        </div>
+    </div>
+
+    <section class="section-pad">
+        <div class="container">
+            <div id="emptyCart" class="text-center py-5" style="display:none">
+                <i class="bi bi-cart-x fs-1 text-muted"></i>
+                <h4 class="mt-3 text-muted">Your cart is empty</h4>
+                <a href="products.html" class="btn-primary-c mt-3">Start Shopping</a>
+            </div>
+            <div class="row g-4" id="cartContent" style="display:none">
+                <div class="col-lg-8">
+                    <div id="cartItems"></div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="filter-card">
+                        <h5 class="fw-700 mb-3" style="font-weight:700">Order Summary</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal</span>
+                            <span id="subtotalAmt" class="fw-600" style="font-weight:600">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Shipping</span>
+                            <span id="shippingAmt" class="fw-600" style="font-weight:600">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Discount</span>
+                            <span id="discountAmt" class="fw-600 text-success" style="font-weight:600">-₹0</span>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fw-700" style="font-weight:700">Total</span>
+                            <span id="totalAmt" class="fw-700 fs-5 text-primary-c" style="font-weight:700">₹0</span>
+                        </div>
+                        <a href="checkout.html" class="btn-primary-c w-100 text-center d-block">
+                            Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        <a href="products.html" class="btn-outline-cart w-100 text-center d-block mt-2">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h6 style="color:#fff">Shop<span style="color:var(--accent)">Zen</span></h6>
+                    <p style="font-size:.9rem">Your one-stop destination for premium products.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x fs-5"></i></a>
+                        <a href="#"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#"><i class="bi bi-youtube fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6>Quick Links</h6>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="index.html">Home</a><a href="products.html">Products</a>
+                        <a href="about.html">About</a><a href="contact.html">Contact</a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <h6>Help</h6>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="faq.html">FAQs</a>
+                        <a href="cart.html">My Cart</a>
+                        <a href="checkout.html">Checkout</a>
+                        <a href="#">Track Order</a>
+                        <a href="#">Returns</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                <h6>Contact Info</h6>
+                <p class="mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i>Near Hindi Khabar 24, Jaipur, Rajasthan – 302031</p>
+                <p class="mb-1"><i class="bi bi-telephone me-2 text-accent"></i>+91 98715 43221</p>
+                <p class="mb-1"><i class="bi bi-envelope me-2 text-accent"></i>support@shopzen.in</p>
+                <p class="mt-3 mb-1" style="color:#fff;font-weight:600;font-size:.88rem">Newsletter</p>
+                <div class="d-flex gap-2">
+                    <input type="email" placeholder="Your email" class="form-control form-control-sm"
+                        style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff" />
+                    <button class="btn-accent px-3"
+                        style="border-radius:.4rem;white-space:nowrap;font-size:.85rem">Subscribe</button>
+                </div>
+            </div>
+            </div>
+            <div class="footer-bottom">© 2026 ShopZen. All rights reserved.</div>
+        </div>
+    </footer>
+    <button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function renderCart() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                $('#emptyCart').show();
+                $('#cartContent').hide();
+                return;
+            }
+            $('#emptyCart').hide();
+            $('#cartContent').show();
+
+            const items = $('#cartItems').empty();
+            let subtotal = 0;
+
+            cart.forEach((item, idx) => {
+                subtotal += item.price * item.qty;
+                items.append(`
+      <div class="cart-row">
+        <img src="${item.image}" alt="${item.name}" />
+        <div class="flex-fill">
+          <p class="fw-600 mb-1" style="font-weight:600">${item.name}</p>
+          <p class="text-muted mb-2" style="font-size:.85rem">₹${item.price.toLocaleString()} each</p>
+          <div class="d-flex align-items-center gap-2">
+            <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+            <span class="fw-700 px-2" style="font-weight:700">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+          </div>
+        </div>
+        <div class="text-end">
+          <p class="fw-700 text-primary-c mb-2" style="font-weight:700">₹${(item.price * item.qty).toLocaleString()}</p>
+          <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${idx})">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>`);
+            });
+
+            const shipping = subtotal >= 999 ? 0 : 99;
+            const discount = Math.round(subtotal * 0.05);
+            const total = subtotal + shipping - discount;
+
+            $('#subtotalAmt').text('₹' + subtotal.toLocaleString());
+            $('#shippingAmt').text(shipping === 0 ? 'FREE' : '₹' + shipping);
+            $('#discountAmt').text('-₹' + discount.toLocaleString());
+            $('#totalAmt').text('₹' + total.toLocaleString());
+        }
+
+        function changeQty(idx, delta) {
+            const cart = getCart();
+            cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+            saveCart(cart);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function removeItem(idx) {
+            const cart = getCart();
+            cart.splice(idx, 1);
+            saveCart(cart);
+            updateCartBadge();
+            renderCart();
+        }
+
+        $(renderCart);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopZen — Categories</title>
+  <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon/android-chrome-512x512.png">
+  <meta name="description"
+    content="Explore all product categories on ShopZen — Electronics, Fashion, Furniture, Books, Sports & Beauty. Find exactly what you're looking for." />
+  <meta name="keywords"
+    content="product categories, electronics category, fashion clothing, furniture home, books category, sports gear, beauty skincare, online shopping categories India" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Shop by Category — ShopZen" />
+  <link rel="canonical" href="https://www.shopzen.in/categories.html" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+  <nav class="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">Shop<span>Zen</span></a>
+
+        <!-- Desktop links -->
+        <div class="nav-links">
+          <a href="index.html" class="nav-link-item">Home</a>
+          <a href="products.html" class="nav-link-item">Products</a>
+          <a href="categories.html" class="nav-link-item">Categories</a>
+          <a href="about.html" class="nav-link-item">About</a>
+          <a href="contact.html" class="nav-link-item">Contact</a>
+          <a href="faq.html" class="nav-link-item">FAQ</a>
+        </div>
+
+        <!-- Desktop search -->
+        <div class="search-wrap">
+          <input type="text" id="navSearchInput" placeholder="Search products…" />
+          <button id="navSearchBtn"><i class="bi bi-search"></i></button>
+        </div>
+
+        <!-- Cart -->
+        <a href="cart.html" class="nav-link-item cart-icon-wrap">
+          <i class="bi bi-cart3" style="font-size:1.25rem"></i>
+          <span class="cart-badge d-none">0</span>
+        </a>
+
+        <!-- Mobile: search icon -->
+        <button class="search-toggle-btn" id="searchToggleBtn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Mobile: hamburger -->
+        <button class="nav-toggler" id="navToggler" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search bar (slides in) -->
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <input type="text" id="mobileSearchInput" placeholder="Search products…" />
+      <button id="mobileSearchBtn"><i class="bi bi-search"></i></button>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="nav-link-item">Home</a>
+      <a href="products.html" class="nav-link-item">Products</a>
+      <a href="categories.html" class="nav-link-item">Categories</a>
+      <a href="about.html" class="nav-link-item">About</a>
+      <a href="contact.html" class="nav-link-item">Contact</a>
+      <a href="faq.html" class="nav-link-item">FAQ</a>
+      <a href="cart.html" class="nav-link-item">🛒 Cart</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="bg-surface border-bottom py-4">
+    <div class="container">
+      <h1 class="section-heading mb-0">All Categories</h1>
+      <p class="section-sub mt-1">Explore our wide range of product categories</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY GRID -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Electronics -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius:var(--radius)">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700&q=70" alt="Electronics"
+              class="card-img-top" style="height:220px;object-fit:cover" />
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="p-2 rounded-2" style="background:#eff6ff"><i class="bi bi-cpu text-primary-c fs-5"></i>
+                </div>
+                <h5 class="mb-0 fw-700" style="font-weight:700">Electronics</h5>
+              </div>
+              <p class="text-muted mb-3" style="font-size:.9rem">From headphones to monitors — cutting-edge gadgets for
+                every lifestyle.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted" style="font-size:.85rem">6 Products</span>
+                <a href="products.html?search=electronics" class="btn-primary-c"
+                  style="font-size:.85rem;padding:.4rem 1rem">Shop Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fashion -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius:var(--radius)">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700&q=70" alt="Fashion"
+              class="card-img-top" style="height:220px;object-fit:cover" />
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="p-2 rounded-2" style="background:#fef9c3"><i class="bi bi-bag text-warning fs-5"></i></div>
+                <h5 class="mb-0 fw-700" style="font-weight:700">Fashion</h5>
+              </div>
+              <p class="text-muted mb-3" style="font-size:.9rem">Trendy apparel and accessories for every occasion and
+                season.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted" style="font-size:.85rem">3 Products</span>
+                <a href="products.html?search=fashion" class="btn-primary-c"
+                  style="font-size:.85rem;padding:.4rem 1rem">Shop Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sports -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius:var(--radius)">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=700&q=70" alt="Sports"
+              class="card-img-top" style="height:220px;object-fit:cover" />
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="p-2 rounded-2" style="background:#f0fdf4"><i class="bi bi-trophy text-success fs-5"></i>
+                </div>
+                <h5 class="mb-0 fw-700" style="font-weight:700">Sports</h5>
+              </div>
+              <p class="text-muted mb-3" style="font-size:.9rem">Gear up for your fitness journey with premium sports
+                equipment.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted" style="font-size:.85rem">3 Products</span>
+                <a href="products.html?search=sports" class="btn-primary-c"
+                  style="font-size:.85rem;padding:.4rem 1rem">Shop Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Furniture -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius:var(--radius)">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=70" alt="Furniture"
+              class="card-img-top" style="height:220px;object-fit:cover" />
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="p-2 rounded-2" style="background:#fff7ed"><i class="bi bi-house text-orange fs-5"
+                    style="color:#f97316"></i></div>
+                <h5 class="mb-0 fw-700" style="font-weight:700">Furniture</h5>
+              </div>
+              <p class="text-muted mb-3" style="font-size:.9rem">Transform your living and work spaces with quality
+                furniture pieces.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted" style="font-size:.85rem">3 Products</span>
+                <a href="products.html?search=furniture" class="btn-primary-c"
+                  style="font-size:.85rem;padding:.4rem 1rem">Shop Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Books -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius:var(--radius)">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=70" alt="Books"
+              class="card-img-top" style="height:220px;object-fit:cover" />
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="p-2 rounded-2" style="background:#fdf4ff"><i class="bi bi-book text-purple fs-5"
+                    style="color:#9333ea"></i></div>
+                <h5 class="mb-0 fw-700" style="font-weight:700">Books</h5>
+              </div>
+              <p class="text-muted mb-3" style="font-size:.9rem">Expand your knowledge with our curated collection of
+                bestsellers.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted" style="font-size:.85rem">1 Product</span>
+                <a href="products.html?search=books" class="btn-primary-c"
+                  style="font-size:.85rem;padding:.4rem 1rem">Shop Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beauty -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius:var(--radius)">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700&q=70" alt="Beauty"
+              class="card-img-top" style="height:220px;object-fit:cover" />
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="p-2 rounded-2" style="background:#fff1f2"><i class="bi bi-stars text-danger fs-5"></i></div>
+                <h5 class="mb-0 fw-700" style="font-weight:700">Beauty</h5>
+              </div>
+              <p class="text-muted mb-3" style="font-size:.9rem">Skincare, fragrances, and beauty essentials for your
+                daily routine.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted" style="font-size:.85rem">1 Product</span>
+                <a href="products.html?search=beauty" class="btn-primary-c"
+                  style="font-size:.85rem;padding:.4rem 1rem">Shop Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h6 style="color:#fff">Shop<span style="color:var(--accent)">Zen</span></h6>
+          <p style="font-size:.9rem">Your one-stop destination for premium products.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#"><i class="bi bi-twitter-x fs-5"></i></a>
+            <a href="#"><i class="bi bi-instagram fs-5"></i></a>
+            <a href="#"><i class="bi bi-youtube fs-5"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <h6>Quick Links</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="index.html">Home</a><a href="products.html">Products</a>
+            <a href="about.html">About</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6>Help</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="faq.html">FAQs</a>
+            <a href="cart.html">My Cart</a>
+            <a href="checkout.html">Checkout</a>
+            <a href="#">Track Order</a>
+            <a href="#">Returns</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+                <h6>Contact Info</h6>
+                <p class="mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i>Near Hindi Khabar 24, Jaipur, Rajasthan – 302031</p>
+                <p class="mb-1"><i class="bi bi-telephone me-2 text-accent"></i>+91 98715 43221</p>
+                <p class="mb-1"><i class="bi bi-envelope me-2 text-accent"></i>support@shopzen.in</p>
+                <p class="mt-3 mb-1" style="color:#fff;font-weight:600;font-size:.88rem">Newsletter</p>
+                <div class="d-flex gap-2">
+                    <input type="email" placeholder="Your email" class="form-control form-control-sm"
+                        style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff" />
+                    <button class="btn-accent px-3"
+                        style="border-radius:.4rem;white-space:nowrap;font-size:.85rem">Subscribe</button>
+                </div>
+            </div>
+      </div>
+      <div class="footer-bottom">© 2026 ShopZen. All rights reserved.</div>
+    </div>
+  </footer>
+  <button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

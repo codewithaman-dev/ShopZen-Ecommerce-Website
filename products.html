@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopZen — Products</title>
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon/android-chrome-512x512.png">
+    <meta name="description"
+        content="Browse thousands of products on ShopZen — electronics, fashion, furniture, books, sports & beauty. Filter by category, price, and ratings." />
+    <meta name="keywords"
+        content="buy products online, electronics shopping, fashion online, furniture buy online, best deals India, online store, ShopZen products, discount electronics, branded clothing, home furniture" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="All Products — ShopZen Online Store" />
+    <meta property="og:description" content="Browse and filter thousands of products at best prices." />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://www.shopzen.in/products.html" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+    <nav class="site-nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="brand">Shop<span>Zen</span></a>
+
+                <!-- Desktop links -->
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link-item">Home</a>
+                    <a href="products.html" class="nav-link-item">Products</a>
+                    <a href="categories.html" class="nav-link-item">Categories</a>
+                    <a href="about.html" class="nav-link-item">About</a>
+                    <a href="contact.html" class="nav-link-item">Contact</a>
+                    <a href="faq.html" class="nav-link-item">FAQ</a>
+                </div>
+
+                <!-- Desktop search -->
+                <div class="search-wrap">
+                    <input type="text" id="navSearchInput" placeholder="Search products…" />
+                    <button id="navSearchBtn"><i class="bi bi-search"></i></button>
+                </div>
+
+                <!-- Cart -->
+                <a href="cart.html" class="nav-link-item cart-icon-wrap">
+                    <i class="bi bi-cart3" style="font-size:1.25rem"></i>
+                    <span class="cart-badge d-none">0</span>
+                </a>
+
+                <!-- Mobile: search icon -->
+                <button class="search-toggle-btn" id="searchToggleBtn" aria-label="Search">
+                    <i class="bi bi-search"></i>
+                </button>
+
+                <!-- Mobile: hamburger -->
+                <button class="nav-toggler" id="navToggler" aria-label="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile search bar (slides in) -->
+        <div class="mobile-search-bar" id="mobileSearchBar">
+            <input type="text" id="mobileSearchInput" placeholder="Search products…" />
+            <button id="mobileSearchBtn"><i class="bi bi-search"></i></button>
+        </div>
+
+        <!-- Mobile nav drawer -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="index.html" class="nav-link-item">Home</a>
+            <a href="products.html" class="nav-link-item">Products</a>
+            <a href="categories.html" class="nav-link-item">Categories</a>
+            <a href="about.html" class="nav-link-item">About</a>
+            <a href="contact.html" class="nav-link-item">Contact</a>
+            <a href="faq.html" class="nav-link-item">FAQ</a>
+            <a href="cart.html" class="nav-link-item">🛒 Cart</a>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="bg-surface border-bottom py-4">
+        <div class="container">
+            <h1 class="section-heading mb-0" id="pageTitle">All Products</h1>
+            <p class="section-sub mt-1" id="pageSubtitle">Browse our full collection</p>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <section class="section-pad">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Filters Sidebar -->
+                <div class="col-lg-3">
+                    <!-- Mobile toggle button -->
+                    <button class="filter-toggle-btn" id="filterToggleBtn">
+                        <i class="bi bi-funnel me-2"></i>Show Filters
+                        <i class="bi bi-chevron-down float-end"></i>
+                    </button>
+
+                    <div id="filterSidebar" class="filter-sidebar">
+                        <div class="filter-card mb-3">
+                            <h6><i class="bi bi-funnel me-2"></i>Filter by Category</h6>
+                            <div class="d-flex flex-column gap-2" id="catFilters">
+                                <label class="d-flex align-items-center gap-2" style="cursor:pointer">
+                                    <input type="checkbox" class="cat-check" value="all" checked /> All
+                                </label>
+                            </div>
+                        </div>
+                        <div class="filter-card mb-3">
+                            <h6><i class="bi bi-currency-rupee me-2"></i>Price Range</h6>
+                            <input type="range" class="form-range" id="priceRange" min="0" max="25000" step="500"
+                                value="25000" />
+                            <div class="d-flex justify-content-between">
+                                <small>₹0</small>
+                                <small id="priceVal" class="fw-600" style="font-weight:600">₹25,000</small>
+                            </div>
+                        </div>
+                        <div class="filter-card">
+                            <h6><i class="bi bi-sort-down me-2"></i>Sort By</h6>
+                            <select class="form-select form-select-sm" id="sortSelect">
+                                <option value="default">Default</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <span id="resultCount" class="text-muted" style="font-size:.9rem"></span>
+                        <button class="btn btn-sm btn-outline-secondary" id="clearSearch" style="display:none">
+                            <i class="bi bi-x-circle me-1"></i>Clear Search
+                        </button>
+                    </div>
+                    <div class="row g-4" id="productGrid"></div>
+                    <div id="noResults" class="text-center py-5" style="display:none">
+                        <i class="bi bi-search fs-1 text-muted"></i>
+                        <h5 class="mt-3 text-muted">No products found</h5>
+                        <p class="text-muted">Try a different search term or clear the filters.</p>
+                        <a href="products.html" class="btn-primary-c mt-2">View All Products</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h6 class="brand" style="font-size:1.4rem;color:#fff">Shop<span
+                            style="color:var(--accent)">Zen</span></h6>
+                    <p class="mt-2" style="font-size:.9rem">Your one-stop destination for premium products.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x fs-5"></i></a>
+                        <a href="#"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#"><i class="bi bi-youtube fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6>Quick Links</h6>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="index.html">Home</a><a href="products.html">Products</a>
+                        <a href="categories.html">Categories</a><a href="about.html">About</a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h6>Help</h6>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="faq.html">FAQs</a>
+                        <a href="cart.html">My Cart</a>
+                        <a href="checkout.html">Checkout</a>
+                        <a href="#">Track Order</a>
+                        <a href="#">Returns</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                <h6>Contact Info</h6>
+                <p class="mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i>Near Hindi Khabar 24, Jaipur, Rajasthan – 302031</p>
+                <p class="mb-1"><i class="bi bi-telephone me-2 text-accent"></i>+91 98715 43221</p>
+                <p class="mb-1"><i class="bi bi-envelope me-2 text-accent"></i>support@shopzen.in</p>
+                <p class="mt-3 mb-1" style="color:#fff;font-weight:600;font-size:.88rem">Newsletter</p>
+                <div class="d-flex gap-2">
+                    <input type="email" placeholder="Your email" class="form-control form-control-sm"
+                        style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff" />
+                    <button class="btn-accent px-3"
+                        style="border-radius:.4rem;white-space:nowrap;font-size:.85rem">Subscribe</button>
+                </div>
+            </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-between">
+                <span>© 2026 ShopZen. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+    <button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/products-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        $(function () {
+            // Build category checkboxes
+            const cats = [...new Set(PRODUCTS.map(p => p.category))];
+            cats.forEach(c => {
+                $('#catFilters').append(`
+      <label class="d-flex align-items-center gap-2">
+        <input type="checkbox" class="cat-check" value="${c}" /> ${c}
+      </label>`);
+            });
+
+            // Read URL search param
+            const params = new URLSearchParams(window.location.search);
+            const searchQ = params.get('search') ? params.get('search').toLowerCase() : '';
+
+            if (searchQ) {
+                $('#navSearchInput').val(params.get('search'));
+                $('#pageTitle').text(`Search: "${params.get('search')}"`);
+                $('#pageSubtitle').text('Showing search results');
+                $('#clearSearch').show();
+            }
+
+            function renderProducts() {
+                const maxPrice = parseInt($('#priceRange').val());
+                const sortVal = $('#sortSelect').val();
+                const checkedCats = $('.cat-check:checked').map((_, el) => $(el).val()).get();
+                const allCat = checkedCats.includes('all');
+
+                let filtered = PRODUCTS.filter(p => {
+                    const matchSearch = !searchQ || p.name.toLowerCase().includes(searchQ) || p.category.toLowerCase().includes(searchQ);
+                    const matchCat = allCat || checkedCats.includes(p.category);
+                    const matchPrice = p.price <= maxPrice;
+                    return matchSearch && matchCat && matchPrice;
+                });
+
+                if (sortVal === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+                if (sortVal === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+                if (sortVal === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+                const grid = $('#productGrid').empty();
+                $('#noResults').toggle(filtered.length === 0);
+                $('#resultCount').text(`${filtered.length} product${filtered.length !== 1 ? 's' : ''} found`);
+
+                filtered.forEach(p => {
+                    grid.append(`
+        <div class="col-6 col-md-4">
+          <div class="product-card">
+            <a href="product-view.html?id=${p.id}">
+      <div class="img-wrap">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        <span class="badge-tag">${p.category}</span>
+      </div>
+      </a>
+            <div class="card-body">
+              <a href="product-view.html?id=${p.id}" class="text-decoration-none text-dark">
+        <p class="fw-600 mb-1" style="font-size:.93rem;font-weight:600">${p.name}</p>
+        </a>
+              <div class="stars mb-1">${'<i class="bi bi-star-fill"></i>'.repeat(Math.floor(p.rating))}${p.rating % 1 ? '<i class="bi bi-star-half"></i>' : ''}</div>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="price">₹${p.price.toLocaleString()}</span>
+                <span class="price-old">₹${p.oldPrice.toLocaleString()}</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn-cart flex-fill" onclick="addToCart(${p.id},'${p.name.replace(/'/g, "\\'")}',${p.price},'${p.image}')">
+                  <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                </button>
+                <a href="product-view.html?id=${p.id}" class="btn-outline-cart"><i class="bi bi-eye"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>`);
+                });
+            }
+
+            renderProducts();
+
+            // Price range display
+            $('#priceRange').on('input', function () {
+                $('#priceVal').text('₹' + parseInt($(this).val()).toLocaleString());
+                renderProducts();
+            });
+
+            // Category checkboxes — "all" toggle logic
+            $(document).on('change', '.cat-check', function () {
+                if ($(this).val() === 'all') {
+                    $('.cat-check').not(this).prop('checked', false);
+                } else {
+                    $('.cat-check[value="all"]').prop('checked', false);
+                }
+                renderProducts();
+            });
+
+            $('#sortSelect').on('change', renderProducts);
+
+            $('#clearSearch').on('click', function () {
+                window.location.href = 'products.html';
+            });
+        });
+    </script>
+</body>
+
+</html>
