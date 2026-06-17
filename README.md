@@ -24,22 +24,68 @@ This project was built to demonstrate:
 
 ---
 
-## ✨ Features
+## Features
 
-- 🏠 **Home Page** — hero carousel, shop-by-category grid, latest products, promotional banner
-- 🔍 **Global Search** — search any product from the navbar on any page; redirects to a filtered product listing
-- 🛒 **Cart System** — add/remove items, adjust quantities, real-time subtotal/shipping/discount/total calculation, persisted via `localStorage`
-- 🧾 **Checkout Flow** — shipping information form, payment method selection, order summary
-- 📦 **Order Confirmation** — dynamic order number generation, 5-step order status tracker, estimated delivery date
-- 📋 **My Orders** — order history with status filters (Processing / Shipped / Delivered / Cancelled), detailed order modal, reorder & cancel actions
-- 🗂️ **Product Filtering** — filter by category and price range, sort by price/rating
-- ⭐ **Product Detail Page** — multiple image gallery, star ratings, quantity selector, related products
-- 📱 **Fully Responsive** — mobile-first design with a collapsible navbar, mobile search drawer, and adaptive grid layouts
-- 🧭 **"More" Underbar** — quick category navigation strip with an expandable features panel (Free Shipping, Easy Returns, Secure Payment, 24/7 Support)
-- ❓ **FAQ Page** — searchable, categorized accordion of frequently asked questions
-- ✅ **jQuery Form Validation** — real-time validation on the Contact Us form (name, email, phone, subject, message)
-- ⬆️ **Scroll-to-Top Button** — appears on scroll, present on every page
+**Home Page** — hero carousel, shop-by-category grid, latest products, promotional banner
+**Global Search** — search any product from the navbar on any page; redirects to a filtered product listing
+**Cart System** — add/remove items, adjust quantities, real-time subtotal/shipping/discount/total calculation, persisted via `localStorage`
+**Checkout Flow** — shipping information form, payment method selection, order summary
+**Order Confirmation** — dynamic order number generation, 5-step order status tracker, estimated delivery date
+**Product Filtering** — filter by category and price range, sort by price/rating
+**Product Detail Page** — multiple image gallery, star ratings, quantity selector, related products
+**Fully Responsive** — mobile-first design with a collapsible navbar, mobile search drawer, and adaptive grid layouts
+**FAQ Page** — searchable, categorized accordion of frequently asked questions
+**jQuery Form Validation** — real-time validation on the Contact Us form (name, email, phone, subject, message)
+**Scroll-to-Top Button** — appears on scroll, present on every page
 
 ---
 
+## Tech Stack
+
+* HTML5
+* CSS3
+* Bootstrap Icons
+* JavaScript + jQuery
+* Browser `localStorage`
+* via Google Fonts
+* Hosting - GitHub Pages
+
+---
+
+## Project Structure
+
+shopzen/
+├── index.html              # Home page
+├── products.html           # Product listing + filters + search results
+├── product-view.html       # Single product detail page
+├── categories.html         # Category listing page
+├── cart.html                # Shopping cart
+├── checkout.html            # Checkout / shipping form
+├── confirmation.html        # Order confirmation + tracker
+├── about.html                # About us page
+├── contact.html              # Contact page with validated form
+├── faq.html                   # FAQ page
+├── css/
+│   └── style.css              # All custom styles
+├── js/
+│   ├── main.js                  # Shared logic: search, cart, validation, nav
+│   └── products-data.js         # Mock product dataset
+├── favicon/
+│   ├── favicon.ico
+│   ├── favicon-16x16.png
+│   ├── favicon-32x32.png
+│   ├── apple-touch-icon.png
+│   ├── android-chrome-192x192.png
+│   └── android-chrome-512x512.png
+└── README.md
+
+---
+
+## GitHub Repository
+
+ GitHub: https://github.com/codewithaman-dev
+
+---
+
+⭐ If you like this project, don't forget to give it a star!
 
